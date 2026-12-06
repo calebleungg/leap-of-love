@@ -14,7 +14,7 @@ const CONFIG = {
   },
   // Shared leaderboard: the Firebase Realtime Database URL
   // (e.g. 'https://your-project-default-rtdb.firebaseio.com'). Leave '' to turn it off.
-  leaderboard: { url: '' },
+  leaderboard: { url: 'https://leap-of-love-2f1f30-default-rtdb.asia-southeast1.firebasedatabase.app' },
   // [score, banner text] — shown once as the player climbs past each score.
   milestones: [
     [100, 'Save the date!'],
