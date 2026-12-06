@@ -40,7 +40,7 @@ const CONFIG = {
   endings: [
     [0, 'Cold feet!'],
     [50, 'Tripped down the aisle'],
-    [150, "Kids' table material"],
+    [150, 'Only here for the cake'],
     [300, 'Blaming the open bar?'],
     [450, 'Plus-one energy'],
     [600, 'Dance floor legend'],
