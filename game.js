@@ -39,8 +39,10 @@ const CONFIG = {
   // [minimum score, game-over message] — the last matching line wins.
   endings: [
     [0, 'Cold feet!'],
-    [100, 'So close to the aisle!'],
-    [300, 'Wedding party material'],
+    [50, 'Tripped down the aisle'],
+    [150, "Kids' table material"],
+    [300, 'Blaming the open bar?'],
+    [450, 'Plus-one energy'],
     [600, 'Dance floor legend'],
     [900, 'Happily ever after!'],
     [1200, 'GG, well played'],
