@@ -11,6 +11,26 @@
           ".validate": "$other === 'name' || $other === 'score' || $other === 'who' || $other === 't'"
         }
       }
+    },
+    "aisle": {
+      ".read": true,
+      "$id": {
+        ".write": "newData.exists() && (!data.exists() || newData.child('score').val() >= data.child('score').val())",
+        ".validate": "newData.hasChildren(['name', 'score', 'who', 't']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 16 && newData.child('score').isNumber() && newData.child('score').val() >= 0 && newData.child('score').val() <= 100000 && newData.child('who').isString() && newData.child('who').val().length <= 12 && newData.child('t').isNumber()",
+        "$other": {
+          ".validate": "$other === 'name' || $other === 'score' || $other === 'who' || $other === 't'"
+        }
+      }
+    },
+    "tiers": {
+      ".read": true,
+      "$id": {
+        ".write": "newData.exists() && (!data.exists() || newData.child('score').val() >= data.child('score').val())",
+        ".validate": "newData.hasChildren(['name', 'score', 'who', 't']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 16 && newData.child('score').isNumber() && newData.child('score').val() >= 0 && newData.child('score').val() <= 100000 && newData.child('who').isString() && newData.child('who').val().length <= 12 && newData.child('t').isNumber()",
+        "$other": {
+          ".validate": "$other === 'name' || $other === 'score' || $other === 'who' || $other === 't'"
+        }
+      }
     }
   }
 }
