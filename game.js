@@ -639,6 +639,9 @@ function setupLeaderboardUi() {
   input.value = playerName;
   for (const id of ['nameInput', 'openBoard', 'overOpenBoard']) $(id).classList.remove('hidden');
   input.addEventListener('input', () => { playerName = input.value.trim().slice(0, 16); store.set('leap-name', playerName); });
+  // Keep the name box in view above the keyboard, and undo any page shift once it closes.
+  input.addEventListener('focus', () => setTimeout(() => input.scrollIntoView({ block: 'center' }), 300));
+  input.addEventListener('blur', () => { window.scrollTo(0, 0); stage.scrollTop = 0; $('menu').scrollTop = 0; });
   $('openBoard').addEventListener('click', openBoard);
   $('overOpenBoard').addEventListener('click', openBoard);
   $('closeBoard').addEventListener('click', () => $('board').classList.add('hidden'));
@@ -732,8 +735,17 @@ function resize() {
   scale = r.width / W; H = r.height / scale;
   canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
 }
-window.addEventListener('resize', resize);
-window.addEventListener('orientationchange', resize);
+// "Turn your phone upright" notice. This reads the phone's real orientation: the
+// page's own shape is no guide, because an open keyboard makes it wider than tall.
+function checkRotate() {
+  const type = screen.orientation && screen.orientation.type;
+  const sideways = type ? type.startsWith('landscape') : Math.abs(window.orientation || 0) === 90;
+  const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+  $('rotate').classList.toggle('show', sideways && phone);
+}
+window.addEventListener('resize', () => { resize(); checkRotate(); });
+window.addEventListener('orientationchange', () => { resize(); checkRotate(); });
+if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', checkRotate);
 
 let last = 0, acc = 0;
 function frame(t) {
@@ -750,6 +762,7 @@ function frame(t) {
 }
 
 resize();
+checkRotate();
 buildMenu();
 setupLeaderboardUi();
 setMuteIcon();

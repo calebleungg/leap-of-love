@@ -26,7 +26,7 @@
   body { display: flex; justify-content: center; align-items: center; }
   #stage {
     position: relative; width: 100vw; height: 100vh; height: 100dvh;
-    max-width: 480px; overflow: hidden; background: #cfe9f6;
+    max-width: 480px; overflow: hidden; background: #fdf1f4;
   }
   @media (min-width: 520px) {
     #stage { height: min(100dvh, 900px); border-radius: 28px; box-shadow: 0 20px 60px rgba(91, 58, 74, .25); }
@@ -121,13 +121,11 @@
     .pick canvas { width: 88px; height: 105px; }
   }
 
-  #rotate { display: none; }
-  @media (orientation: landscape) and (max-height: 480px) and (pointer: coarse) {
-    #rotate {
-      display: flex; position: fixed; inset: 0; z-index: 10; align-items: center; justify-content: center;
-      background: var(--blush); font-size: 20px; font-weight: 800; padding: 24px; text-align: center;
-    }
+  #rotate {
+    display: none; position: fixed; inset: 0; z-index: 10; align-items: center; justify-content: center;
+    background: var(--blush); font-size: 20px; font-weight: 800; padding: 24px; text-align: center;
   }
+  #rotate.show { display: flex; }
 </style>
 </head>
 <body>
