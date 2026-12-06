@@ -9,7 +9,8 @@ const CONFIG = {
   // background (head cut out) is drawn as-is; anything else is cropped to a circle.
   // If a file is missing, a cartoon placeholder face is drawn instead.
   players: {
-    jenny: { name: 'Jenny', role: 'bride', face: 'assets/jenny.png' },
+    // chin: fraction of the image height where the chin is (1 = the image ends at the chin).
+    jenny: { name: 'Jenny', role: 'bride', face: 'assets/jenny.png', chin: 0.742 },
     caleb: { name: 'Caleb', role: 'groom', face: 'assets/caleb.png' },
   },
   // Shared leaderboard: the Firebase Realtime Database URL
@@ -533,9 +534,10 @@ function drawCharacter(g, id, x, y, o = {}) {
 
   const face = faces[id];
   if (face && face.cutout) {
-    const hh = R * 2.9, ww = hh * (face.img.width / face.img.height);
+    // `chin` says how far down the image the chin sits, so hair below it can hang over the body.
+    const headH = R * 2.9, hh = headH / (CONFIG.players[id].chin || 1), ww = hh * (face.img.width / face.img.height);
     g.imageSmoothingQuality = 'high';
-    g.drawImage(face.img, -ww / 2, HY + R + 5 - hh, ww, hh);
+    g.drawImage(face.img, -ww / 2, HY + R + 5 - headH, ww, hh);
   } else if (face) {
     const { img } = face, side = Math.min(img.width, img.height);
     g.save(); g.beginPath(); g.arc(0, HY, R, 0, 6.3); g.clip();
