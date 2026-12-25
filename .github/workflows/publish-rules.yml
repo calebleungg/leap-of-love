@@ -1,0 +1,42 @@
+name: Publish database rules
+
+# Publishes database.rules.json to Firebase whenever it changes on main.
+# The key lives in the "firebase" environment, which only main may use, so
+# pull requests and other branches can never read it.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - database.rules.json
+      - tools/publish-rules.js
+      - .github/workflows/publish-rules.yml
+  workflow_dispatch:
+    inputs:
+      overwrite:
+        description: Replace the live rules even if they were edited outside this repository
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-rules
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: firebase
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # always the newest rules, even when an old run is repeated
+          fetch-depth: 0 # the script compares the live rules with past versions
+          persist-credentials: false
+      - run: node tools/publish-rules.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          OVERWRITE: ${{ inputs.overwrite }}
