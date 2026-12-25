@@ -62,7 +62,8 @@ const CONFIG = {
 const W = 400;                 // world width in game units; height follows the screen
 const GRAVITY = 1800, JUMP_V = 820, SPRING_V = 1400, ROCKET_V = 1050, ROCKET_TIME = 2.2;
 const MOVE = 430, MAX_FALL = 1300, FOOT = 15, STEP = 1 / 120, RING_PTS = 20;
-const DEMO = new URLSearchParams(location.search).has('demo');
+// Testing: ?demo plays itself and never sends a score. &nobot: play by hand.
+const QS = new URLSearchParams(location.search), DEMO = QS.has('demo');
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage'), canvas = $('c'), ctx = canvas.getContext('2d');
@@ -180,7 +181,7 @@ async function enableTilt() {
   } catch { /* touch controls still work */ }
 }
 function inputDir() {
-  if (DEMO) return demoDir();
+  if (DEMO && !QS.has('nobot')) return demoDir();
   let touch = 0;
   for (const d of pointers.values()) touch = d;
   if (touch) return touch;
@@ -603,7 +604,7 @@ if (!playerId) {
 }
 // One entry per phone: we only ever send that phone's best score.
 async function sendBest() {
-  if (!LB_URL || !playerName || best <= 0) return;
+  if (!LB_URL || !playerName || best <= 0 || DEMO) return;
   const stamp = `${best}|${playerName}`;
   if (store.get('leap-sent', '') === stamp) return;
   const res = await fetch(`${LB_URL}/scores/${playerId}.json`, {
