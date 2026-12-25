@@ -18,3 +18,5 @@ Tilt or touch to steer, and bounce as high as you can. One of the three games on
 - If a new game needs new rules, merge the rules and check that the run passed before merging the game.
 
 `/tug` holds the two-phone match rooms for Tug of Vows (in `wedding-arcade/tug-of-vows/`), one per four-letter code. A room has two seats, or six when it is made with `max: 3` (three a side). A code can be reused once its room is six hours old.
+
+`/slice` holds the same kind of rooms for Last Slice (in `wedding-arcade/last-slice/`), with six seats.
