@@ -13,4 +13,4 @@ Tilt or touch to steer, and bounce as high as you can. One of the three games on
 
 `database.rules.json` holds the access rules for **all three** games' leaderboards. Pages does not deploy it. After changing it, run `npx firebase-tools deploy --only database` here, signed in to the Google account that owns the Firebase project `leap-of-love-2f1f30`. Or paste the whole file over the rules in the Firebase console (Realtime Database > Rules) and press Publish.
 
-`/tug` holds the two-phone match rooms for Tug of Vows (in `wedding-arcade/tug-of-vows/`), one per four-letter code. A code can be reused once its room is six hours old.
+`/tug` holds the two-phone match rooms for Tug of Vows (in `wedding-arcade/tug-of-vows/`), one per four-letter code. A room has two seats, or six when it is made with `max: 3` (three a side). A code can be reused once its room is six hours old.
